@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소멸예정알리미 — 놓치면 사라지는 정부지원금 알림</title>
+<meta name="description" content="신청 기한이 얼마 남지 않은 정부·지자체 지원금과 바우처를 한눈에 모아 보여주는 소멸예정알리미입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gothic+A1:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg class="brand-stamp" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="var(--urgent)" stroke-width="2"/>
+        <circle cx="20" cy="20" r="12.5" stroke="var(--urgent)" stroke-width="1.2"/>
+        <text x="20" y="24" text-anchor="middle" font-family="'Song Myung', serif" font-size="11" fill="var(--urgent)">消</text>
+      </svg>
+      소멸예정알리미
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#top">홈</a>
+      <a href="#programs">지원금 둘러보기</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="http://pf.kakao.com/_MxiHSX" target="_blank" rel="noopener noreferrer" class="nav-cta">카카오 채널 추가</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="메뉴 열기">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">기한 임박 정보 정리</span>
+        <h1>신청 안 하면 <em>그냥 사라지는</em><br>내 지원금, 미리 알려드려요</h1>
+        <p class="hero-desc">
+          정부와 지자체가 운영하는 지원 사업은 대부분 신청 기한이 정해져 있습니다.
+          소멸예정알리미는 마감이 얼마 남지 않은 지원금·바우처만 골라
+          기한 순서대로 정리해 보여드립니다.
+        </p>
+        <form class="hero-search" onsubmit="return false">
+          <input type="search" id="heroSearch" placeholder="예: 청년, 월세, 소상공인">
+          <button type="button" id="heroSearchBtn">검색</button>
+        </form>
+        <dl class="hero-stats">
+          <div class="hero-stat">
+            <dt id="statToday" class="is-urgent">0</dt>
+            <dd>오늘 마감</dd>
+          </div>
+          <div class="hero-stat">
+            <dt id="statWeek">0</dt>
+            <dd>이번 주 마감</dd>
+          </div>
+          <div class="hero-stat">
+            <dt id="statTotal">0</dt>
+            <dd>등록된 지원금</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="stamp-collage" aria-hidden="true">
+        <div class="collage-card cc-1">
+          <div class="cc-title">청년월세 특별지원</div>
+          <div class="stamp is-warn">D-15</div>
+        </div>
+        <div class="collage-card cc-2">
+          <div class="cc-title">에너지바우처 하절기</div>
+          <div class="stamp">D-4</div>
+        </div>
+        <div class="collage-card cc-3">
+          <div class="cc-title">소상공인 정책자금</div>
+          <div class="stamp is-calm">D-7</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="urgent-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>이번 주 안에 마감돼요</h2>
+        <span class="section-note">마감이 가까운 순서로 정렬했어요</span>
+      </div>
+      <div class="urgent-strip" id="urgentStrip"></div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="wrap">
+
+      <div class="disclaimer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 18 17H2L10 2Z" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 8V11.5" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round"/><circle cx="10" cy="14" r="0.9" fill="var(--gold)"/></svg>
+        <div>
+          <strong>안내드려요.</strong> 이 페이지의 지원금 정보는 구성을 보여드리기 위한 예시 데이터입니다.
+          실제 신청 자격, 정확한 마감일, 제출 서류는 각 지원 사업을 공고한 기관의 공식 안내를 통해 반드시 다시 확인해주세요.
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="chip-group" id="chipGroup"></div>
+          <select class="sort-select" id="sortSelect">
+            <option value="deadline-asc">마감 임박순</option>
+            <option value="deadline-desc">마감 여유순</option>
+            <option value="title-asc">이름순</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="programSection">
+        <div class="section-head">
+          <h2>지원금 목록</h2>
+          <span class="section-note" id="resultNote">전체 지원금</span>
+        </div>
+        <div class="program-grid" id="programGrid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>매번 찾아보기 번거롭다면</h2>
+          <p>카카오톡 채널을 추가하시면 관심 카테고리의 마감 임박 지원금 소식을 알림으로 받아보실 수 있어요.</p>
+        </div>
+        <a href="http://pf.kakao.com/_MxiHSX" target="_blank" rel="noopener noreferrer" class="nav-cta">카카오 채널 추가</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span><span class="qmark">Q.</span> 소멸예정알리미는 어떤 서비스인가요?</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-a"><p>정부와 지자체가 운영하는 지원금·바우처 중 신청 기한이 얼마 남지 않은 항목만 골라 마감일 순서로 정리해 보여드리는 정보 정리 서비스입니다.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span><span class="qmark">Q.</span> 여기 나온 지원금은 지금 바로 신청할 수 있나요?</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-a"><p>본 페이지의 정보는 구성을 보여드리기 위한 참고용 예시입니다. 실제 신청 가능 여부, 자격 조건, 정확한 마감일은 반드시 해당 지원 사업을 공고한 기관을 통해 다시 확인해주세요.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span><span class="qmark">Q.</span> 지원금 정보는 얼마나 자주 업데이트되나요?</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-a"><p>운영진이 주기적으로 확인해 갱신하며, 마감이 임박한 항목이 상단에 오도록 자동으로 정렬됩니다.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span><span class="qmark">Q.</span> 카카오톡으로 알림을 받을 수 있나요?</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-a"><p>네, 카카오톡 채널을 추가하시면 관심 있는 카테고리의 마감 임박 소식을 알림으로 받아보실 수 있습니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="var(--ink-faint)" stroke-width="2"/>
+        <text x="20" y="24" text-anchor="middle" font-family="'Song Myung', serif" font-size="11" fill="var(--ink-faint)">消</text>
+      </svg>
+      소멸예정알리미
+    </div>
+    <div class="footer-info">
+      <span>상호명 : 알리미</span>
+      <span>사업자등록번호 : 674-18-02352</span>
+      <span>대표자명 : 이재영</span>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> 알리미. All rights reserved.</span>
+      <span>본 사이트의 지원금 정보는 참고용이며 법적 효력이 없습니다. 정확한 내용은 해당 공고 기관을 통해 확인하세요.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
